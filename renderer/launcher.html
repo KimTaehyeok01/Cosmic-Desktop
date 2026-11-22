@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Cosmic Desktop 런처 — 배경화면·음악·설정 탭, 저장하고 적용 -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://ddragon.leagueoflegends.com https://cmsassets.rgpub.io https://www.ghibli.jp; media-src 'self'; style-src 'self'" />
+  <title>Cosmic Desktop</title>
+  <link rel="stylesheet" href="launcher.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <img class="logo" src="../assets/icon/app.png" alt="Cosmic Desktop" />
+      <nav>
+        <button class="rail-btn active" data-tab="wallpapers" title="배경화면">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 16l5-5 4 4 3-3 6 6" /><circle cx="16" cy="9" r="1.6" /></svg>
+          <span>배경</span>
+        </button>
+        <button class="rail-btn" data-tab="music" title="음악">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>
+          <span>음악</span>
+        </button>
+        <button class="rail-btn" data-tab="settings" title="설정">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
+          <span>설정</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="titlebar">
+        <div class="title">
+          <h1 id="tabTitle">Wallpapers</h1>
+          <p id="tabDesc"></p>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="win-ctrls">
+          <button id="btnMin" title="최소화">&#x2013;</button>
+          <button id="btnClose" class="close" title="닫기">&#x2715;</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- 배경화면 -->
+        <section class="tab" id="tab-wallpapers">
+          <div class="monitor-bar" id="monitorBar" hidden></div>
+          <div class="toolbar">
+            <div class="chips" id="chips"></div>
+            <input type="search" class="search" id="collSearch" hidden />
+            <button class="btn-ghost small" id="btnAddMedia">＋ 내 이미지·영상 추가</button>
+          </div>
+          <div class="skins-wrap" id="itemsWrap" hidden>
+            <h2 id="itemsTitle"></h2>
+            <div class="skins" id="items"></div>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="emptyLib" hidden>
+            <p>롤·애니 일러스트처럼 가지고 있는 이미지나 영상을 추가해 보세요.</p>
+            <p>그림 색감에 맞춰 벚꽃·불씨·별빛 같은 움직임이 자동으로 입혀져요.</p>
+          </div>
+          <p class="note" id="nasaNote">우주 사진 출처 NASA Image and Video Library · 각 카드에 촬영 크레딧 표시</p>
+          <p class="note" id="ghibliNote" hidden>
+            작품 장면 사진 © Studio Ghibli · 스튜디오 지브리 공식 사이트(ghibli.jp)에서 "상식적인 범위에서 자유롭게 사용"하도록 공개한 이미지를 고를 때 받아 옵니다.
+          </p>
+          <p class="note" id="riotNote" hidden>
+            Cosmic Desktop은 Riot Games의 보증을 받지 않았으며 Riot Games 또는 Riot Games 자산의 제작·관리에 공식적으로 관여하는 사람의 견해나 의견을 반영하지 않습니다. Riot Games 및 모든 관련 자산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.<br />
+            Cosmic Desktop isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+          </p>
+        </section>
+
+        <!-- 음악 -->
+        <section class="tab" id="tab-music" hidden>
+          <div class="panel row">
+            <label class="switch"><input type="checkbox" id="bgm" /><i></i><span>배경음악 켜기</span></label>
+            <div class="volume">
+              <span>볼륨</span>
+              <input type="range" id="volume" min="0" max="100" />
+              <output id="volumeOut"></output>
+            </div>
+          </div>
+          <h2>내장 앰비언트</h2>
+          <div class="music-list" id="presetList"></div>
+          <div class="section-head">
+            <h2>내 음악</h2>
+            <button class="btn-ghost small" id="btnAddMusic">＋ 음악 파일 추가</button>
+          </div>
+          <div class="music-list" id="myMusicList"></div>
+          <p class="empty-inline" id="emptyMusic">mp3, ogg, wav, m4a, flac 파일을 추가할 수 있어요.</p>
+        </section>
+
+        <!-- 설정 -->
+        <section class="tab" id="tab-settings" hidden>
+          <div class="settings-grid">
+            <div class="panel">
+              <label class="label" for="display">적용할 모니터</label>
+              <select id="display"></select>
+              <small id="detected"></small>
+            </div>
+
+            <div class="panel">
+              <span class="label">배경화면 크기</span>
+              <div class="segmented">
+                <label><input type="radio" name="sizeMode" value="auto" /><span>자동 (모니터에 맞춤)</span></label>
+                <label><input type="radio" name="sizeMode" value="custom" /><span>직접 입력</span></label>
+              </div>
+              <div class="size-inputs">
+                <input type="number" id="width" min="640" max="7680" />
+                <span>×</span>
+                <input type="number" id="height" min="480" max="4320" />
+                <span>px</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <label class="label" for="motion">일러스트 움직임</label>
+              <select id="motion">
+                <option value="live">살아있는 일러스트 — 캐릭터가 살랑살랑</option>
+                <option value="camera">카메라 이동만</option>
+              </select>
+              <small>롤·지브리·내 이미지에서 AI가 캐릭터를 찾아 자동으로 살랑이게 해요. 처음 한 번 캐릭터 인식 모델(176MB)을 받아요. "움직이는 일러스트" 분류의 배경은 이 설정과 관계없이 항상 손·머리카락이 움직여요.</small>
+            </div>
+
+            <div class="panel">
+              <label class="label" for="effect">사진·내 배경 움직임 효과</label>
+              <select id="effect"></select>
+              <small>자동은 그림 색감을 보고 골라요 (분홍 → 벚꽃, 붉은색 → 불씨, 어두운 푸른색 → 별빛)</small>
+            </div>
+
+            <div class="panel">
+              <span class="label">표시 옵션</span>
+              <label class="switch"><input type="checkbox" id="clock" /><i></i><span>시계 표시</span></label>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="actions">
+        <span class="toast" id="toast"></span>
+        <button class="btn-ghost" id="btnStop">배경화면 끄기</button>
+        <button class="btn-primary" id="btnApply">저장하고 적용</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="effects.js"></script>
+  <script src="scenes.js"></script>
+  <script src="scenekit.js"></script>
+  <script src="space-scenes.js"></script>
+  <script src="nature-kit.js"></script>
+  <script src="nature-scenes.js"></script>
+  <script src="music.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

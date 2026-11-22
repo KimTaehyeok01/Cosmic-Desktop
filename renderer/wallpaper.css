@@ -1,0 +1,51 @@
+/* 배경화면 창 스타일 — 영상·캔버스 전체 화면과 상단 중앙 시계 */
+
+html, body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #03010f;
+  font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+  user-select: none;
+}
+
+#video, #stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+#video { object-fit: cover; }
+#video[hidden] { display: none; }
+
+.clock {
+  position: fixed;
+  top: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f0e5ff;
+}
+
+.clock[hidden] { display: none; }
+
+.time {
+  font-size: 8.5vw;
+  font-weight: 100;
+  letter-spacing: 0.4vw;
+  line-height: 1;
+  text-shadow:
+    0 0 1vw rgba(220, 190, 255, 0.9),
+    0 0 3vw rgba(150, 100, 255, 0.55);
+}
+
+.date {
+  margin-top: 1.4vh;
+  font-size: 1.2vw;
+  font-weight: 300;
+  letter-spacing: 0.35vw;
+  color: rgba(220, 200, 255, 0.85);
+  text-shadow: 0 0 0.8vw rgba(150, 100, 255, 0.6);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "cosmic-desktop",
+  "version": "0.0.1",
+  "description": "우주 테마 바탕화면 꾸미기 - Cosmic Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron scripts/build-icon.js",
+    "shortcut": "node scripts/create-shortcut.js",
+    "fetch-space": "electron scripts/fetch-space.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.2.3"
+  },
+  "dependencies": {
+    "koffi": "2.16.3",
+    "onnxruntime-node": "1.31.1"
+  }
+}

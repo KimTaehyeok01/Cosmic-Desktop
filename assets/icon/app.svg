@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <radialGradient id="bg" cx="40%" cy="35%" r="75%">
+    <stop offset="0" stop-color="#6a3fd8"/><stop offset="0.55" stop-color="#25106a"/><stop offset="1" stop-color="#07031c"/>
+  </radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f6e8ff"/><stop offset="0.5" stop-color="#a57bff"/><stop offset="1" stop-color="#4b6dff"/>
+  </linearGradient>
+  <radialGradient id="planet" cx="35%" cy="30%" r="80%">
+    <stop offset="0" stop-color="#ffd6f5"/><stop offset="0.45" stop-color="#c06bff"/><stop offset="1" stop-color="#3a1a8a"/>
+  </radialGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#c9a8ff" stop-opacity="0.75"/><stop offset="1" stop-color="#c9a8ff" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="front"><rect x="0" y="134" width="256" height="122"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="122" fill="url(#bg)"/>
+<circle cx="128" cy="128" r="117" fill="none" stroke="url(#rim)" stroke-width="9"/>
+<circle cx="128" cy="128" r="80" fill="url(#glow)"/>
+<g transform="rotate(-18 128 134)">
+  <ellipse cx="128" cy="134" rx="86" ry="24" fill="none" stroke="#e9d6ff" stroke-opacity="0.5" stroke-width="8"/>
+</g>
+<circle cx="128" cy="128" r="48" fill="url(#planet)"/>
+<g transform="rotate(-18 128 134)">
+  <ellipse cx="128" cy="134" rx="86" ry="24" fill="none" stroke="#f8efff" stroke-width="8" clip-path="url(#front)"/>
+</g>
+<path d="M66 57 Q66 70 79 70 Q66 70 66 83 Q66 70 53 70 Q66 70 66 57Z" fill="#fff"/><path d="M192 55 Q192 64 201 64 Q192 64 192 73 Q192 64 183 64 Q192 64 192 55Z" fill="#fff"/><path d="M194 185 Q194 192 201 192 Q194 192 194 199 Q194 192 187 192 Q194 192 194 185Z" fill="#fff"/><path d="M72 182 Q72 188 78 188 Q72 188 72 194 Q72 188 66 188 Q72 188 72 182Z" fill="#fff"/>
+</svg>
