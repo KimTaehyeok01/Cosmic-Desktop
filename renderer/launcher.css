@@ -381,6 +381,7 @@ small { color: var(--muted); font-size: 12px; line-height: 1.5; }
 }
 
 .segmented input:checked + span { background: rgba(155, 107, 255, 0.22); border-color: var(--accent); color: var(--text); }
+.segmented input:disabled + span { opacity: 0.35; cursor: not-allowed; }
 
 .size-inputs { display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .size-inputs input { width: 100%; min-width: 0; }

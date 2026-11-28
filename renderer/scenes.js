@@ -19,6 +19,19 @@
     g.fillRect(x - r, y - r, r * 2, r * 2);
   }
 
+  // 옆으로 이어 붙여 흘려보내는 층(구름·안개)용 납작한 빛 덩어리. 가장자리에 걸치면 반대편에도 그려
+  // 이어 붙인 자리에 세로로 잘린 선이 생기지 않게 한다
+  function wrapGlow(g, w, x, y, squash, r, color) {
+    for (const dx of [-w, 0, w]) {
+      if (x + dx + r < 0 || x + dx - r > w) continue;
+      g.save();
+      g.translate(x + dx, y);
+      g.scale(1, squash);
+      glow(g, 0, 0, r, color);
+      g.restore();
+    }
+  }
+
   function makeStars(W, H, density, s) {
     return Array.from({ length: Math.floor((W * H) / density) }, () => ({
       x: Math.random() * W,
@@ -454,11 +467,7 @@
     });
     const clouds = layer(W / 3, H / 3, (g, w, h) => {
       for (let i = 0; i < 9; i++) {
-        g.save();
-        g.translate(rand(0, w), rand(h * 0.15, h * 0.75));
-        g.scale(1, 0.22);
-        glow(g, 0, 0, rand(w * 0.08, w * 0.2), `rgba(255,${Math.round(rand(150, 200))},${Math.round(rand(170, 210))},0.4)`);
-        g.restore();
+        wrapGlow(g, w, rand(0, w), rand(h * 0.15, h * 0.75), 0.22, rand(w * 0.08, w * 0.2), `rgba(255,${Math.round(rand(150, 200))},${Math.round(rand(170, 210))},0.4)`);
       }
     });
     const glints = Array.from({ length: 280 }, () => {
@@ -877,11 +886,7 @@
     const near = trees('#040b10', 4, 0.6, 0.95, 0.97);
     const mist = layer(W / 3, H / 3, (g, w, h) => {
       for (let i = 0; i < 10; i++) {
-        g.save();
-        g.translate(rand(0, w), rand(h * 0.45, h * 0.8));
-        g.scale(1, 0.2);
-        glow(g, 0, 0, rand(w * 0.1, w * 0.25), 'rgba(170,210,220,0.35)');
-        g.restore();
+        wrapGlow(g, w, rand(0, w), rand(h * 0.45, h * 0.8), 0.2, rand(w * 0.1, w * 0.25), 'rgba(170,210,220,0.35)');
       }
     });
     const stars = makeStars(W, H * 0.5, 9000, s);

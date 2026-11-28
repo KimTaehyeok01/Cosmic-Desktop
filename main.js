@@ -64,7 +64,7 @@ function stateForUi() {
 
 // 그 모니터의 실제 픽셀 크기 (직접 입력 모드면 입력값)
 function pixelSize(s, display) {
-  if (s.sizeMode === 'custom') return { width: s.width, height: s.height };
+  if (wallpaper.usesCustomSize(s)) return { width: s.width, height: s.height };
   return {
     width: Math.round(display.bounds.width * display.scaleFactor),
     height: Math.round(display.bounds.height * display.scaleFactor),

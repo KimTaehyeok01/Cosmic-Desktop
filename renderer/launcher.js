@@ -409,14 +409,22 @@ function fillDisplays() {
   select.value = [...select.options].some((o) => o.value === saved) ? saved : 'primary';
 }
 
+const multiMode = () => ['all', 'each'].includes($('display').value);
+const describe = (d) => `${d.width}×${d.height} · 배율 ${Math.round(d.scale * 100)}%`;
+
 function updateDetected() {
-  const d = displayFor($('display').value);
-  $('detected').textContent = `감지된 해상도 ${d.width}×${d.height} · 배율 ${Math.round(d.scale * 100)}%`;
+  $('detected').textContent = multiMode()
+    ? `감지된 모니터 ${state.displays.map((d) => `${d.label} ${describe(d)}`).join(' / ')}`
+    : `감지된 해상도 ${describe(displayFor($('display').value))}`;
 }
 
 const sizeMode = () => document.querySelector('input[name="sizeMode"]:checked').value;
 
+// 여러 모니터에 적용할 때는 모니터마다 크기가 달라 한 값으로 맞출 수 없으므로 자동만 허용
 function syncSizeInputs() {
+  const customRadio = document.querySelector('input[name="sizeMode"][value="custom"]');
+  customRadio.disabled = multiMode();
+  if (multiMode() && customRadio.checked) document.querySelector('input[name="sizeMode"][value="auto"]').checked = true;
   const custom = sizeMode() === 'custom';
   $('width').disabled = !custom;
   $('height').disabled = !custom;
